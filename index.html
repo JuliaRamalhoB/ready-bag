@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mala pronta</title>
-<meta name="claude:search" content="Planejador de viagem em família, a dois ou em grupo, para pesquisar qualquer cidade do mundo e comparar destinos lado a lado. Defina orçamento em euros, cidade de partida, número de pessoas, datas, noites por cidade e como ir em cada trecho (avião, trem, FlixBus ou Rede Expressos) e veja custos estimados, quantos dias cabem, passeios que encaixam e um roteiro dia a dia. Busque qualquer cidade automaticamente, veja quais cidades cabem no orçamento, escolha quartos juntos ou separados e salve os roteiros favoritos. Visual de pôster de viagem com links para reservar.">
+<title>Ready Bag</title>
+<meta name="claude:search" content="Ready Bag: planejador de viagem em família, a dois ou em grupo, para pesquisar qualquer cidade do mundo e comparar destinos lado a lado. Defina orçamento em euros, cidade de partida, número de pessoas, datas, noites por cidade e como ir em cada trecho (avião, trem, FlixBus ou Rede Expressos) e veja custos estimados, quantos dias cabem, passeios que encaixam e um roteiro dia a dia. Busque qualquer cidade automaticamente, veja quais cidades cabem no orçamento, escolha quartos juntos ou separados e salve os roteiros favoritos. Visual de pôster de viagem com links para reservar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -167,6 +167,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .idea p{margin:0;font-size:15px}
 .idea .btn{margin-top:auto;align-self:flex-start}
 .salv{background:var(--salv)}
+.none .rgrid,.none .tools,.none #acts,.none .rcards{display:none}
+.pempty{grid-column:1/-1;background:var(--soft);border-radius:20px;padding:28px;font-size:17px}
 .chip.alt{background:transparent;border:1.5px solid var(--line);min-height:40px;cursor:pointer}
 .idea .big2{font-family:"Big Shoulders Display",sans-serif;font-size:34px;font-weight:800;line-height:1}
 .imp{margin:22px 0 0}
@@ -197,7 +199,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </head>
 <body>
 <nav class="band nav"><div class="wrap">
-  <a class="logo" href="#topo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffd23f"/><path d="M6 20c6-9 14-11 20-10" stroke="#2a1633" stroke-width="2.4" fill="none" stroke-dasharray="3 3"/><path d="M24 7l4 3-5 2z" fill="#2a1633"/></svg>Mala pronta</a>
+  <a class="logo" href="#topo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffd23f"/><path d="M6 20c6-9 14-11 20-10" stroke="#2a1633" stroke-width="2.4" fill="none" stroke-dasharray="3 3"/><path d="M24 7l4 3-5 2z" fill="#2a1633"/></svg>Ready Bag</a>
   <div class="links"><a href="#descobrir">Pesquisar</a><a href="#comparar">Comparar</a><a href="#roteiro">Roteiro</a><a href="#salvos">Salvos</a><a href="#reservar">Reservar</a></div>
 </div></nav>
 
@@ -377,13 +379,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="head"><div><h2>Reservar</h2><p id="ressub">Links já preenchidos com as datas e o número de pessoas do roteiro escolhido.</p></div></div>
   <div class="rcards" id="rcards"></div>
 </div></section>
-<footer class="band"><div class="wrap"><span>Mala pronta · planejador de viagem · cidades por Open-Meteo e Wikivoyage</span><span>Valores são estimativas: confiram sempre nos links de reserva.</span></div></footer>
+<footer class="band"><div class="wrap"><span>Ready Bag · planejador de viagem · cidades por Open-Meteo e Wikivoyage</span><span>Valores são estimativas: confiram sempre nos links de reserva.</span></div></footer>
 
 <script>
 {
 const C={
  paris:{n:'Paris',cur:'EUR',co:'fr',lat:48.86,lon:2.35,col:'#3d5af1',h:[110,200,450],f:[40,70,130],t:8,sky:'pari',
-  a:[['p1','Torre Eiffel até o topo',36,1,'clássico'],['p2','Museu do Louvre',22,1,'museu'],['p3','Cruzeiro no Sena ao entardecer',18,1,'romântico'],['p4','Montmartre e Sacré-Cœur',0,1,'a pé'],['p5','Palácio de Versalhes',32,2,'bate-volta'],['p6',"Musée d'Orsay",16,1,'museu'],['p7','Sainte-Chapelle',20,1,'clássico'],['p8','Piquenique no Champ de Mars',0,1,'romântico'],['p11','Le Marais a pé',0,1,'a pé'],['p9','Aula de croissant e macaron',95,1,'gastronomia'],['p10','Jantar em cruzeiro no Sena',120,1,'romântico']],
+  a:[['p1','Torre Eiffel até o topo',36,1,'clássico'],['p2','Museu do Louvre',22,1,'museu'],['p3','Cruzeiro no Sena ao entardecer',18,1,'romântico'],['p4','Montmartre e Sacré-Cœur',0,1,'a pé'],['p5','Palácio de Versalhes',32,2,'bate-volta'],['p6',"Musée d'Orsay",16,1,'museu'],['p7','Sainte-Chapelle',20,1,'clássico'],['p8','Piquenique no Champ de Mars',0,1,'romântico'],['p11','Le Marais a pé',0,1,'a pé'],['p9','Aula de croissant e macaron',95,1,'gastronomia'],['p10','Jantar em cruzeiro no Sena',120,1,'romântico'],['p12','Disneyland Paris',95,2,'parque · dia inteiro']],
   w:['café em Saint-Germain','Jardin du Luxembourg','livrarias da margem esquerda','vinho no Canal Saint-Martin']},
  londres:{n:'Londres',cur:'GBP',co:'uk',lat:51.51,lon:-0.13,col:'#d7263d',h:[120,220,480],f:[40,70,130],t:10,sky:'lond',
   a:[['l1','Torre de Londres e Joias da Coroa',35,1,'clássico'],['l2','British Museum',0,1,'museu'],['l3','Abadia de Westminster',30,1,'clássico'],['l4','Sky Garden (mirante)',0,1,'vista'],['l5','London Eye',33,1,'vista'],['l6','Musical no West End',75,1,'noite'],['l7','Borough Market',0,1,'gastronomia'],['l8','Notting Hill e Portobello',0,1,'a pé'],['l9','Estúdio de Harry Potter',55,2,'bate-volta'],['l10','Afternoon tea',60,1,'gastronomia'],['l11','Kew Gardens',22,1,'jardim'],['l12','Tate Modern',0,1,'museu']],
@@ -411,7 +413,7 @@ const BUILT=new Set(Object.keys(C));
 const COLS=['#0f7bbd','#c2410c','#7c3aed','#0e8a5f','#be185d','#a16207','#2563eb','#b91c1c','#047857','#9333ea'];
 const COMF=['econômico','confortável','especial'];
 const MODES={aviao:'Avião',trem:'Trem',flix:'FlixBus',rede:'Rede Expressos'};
-const KEY='rota-a-dois-v2',SKEY='rota-a-dois-salvos-v2';
+const KEY='ready-bag-v3',OLDKEY='rota-a-dois-v2',SKEY='rota-a-dois-salvos-v2';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
@@ -430,9 +432,8 @@ const place=k=>C[k]||O[k];
 
 let hasClaude=false,S,hist=[],db=null,saved=[],busy=false,found=null,armed=null;
 function defaults(){
-  const s={budget:3500,trav:2,room:'duplo',nights:5,date:'2027-05-10',from:'lisboa',comf:1,gbp:1.17,sel:'b',cities:{},ideas:[],
-   plans:[{id:'a',name:'Paris romântica',c:[['paris',7]],acts:[],m:{}},{id:'b',name:'Itália clássica',c:[['roma',3],['florenca',2],['veneza',2]],acts:[],m:{}},{id:'c',name:'Londres',c:[['londres',7]],acts:[],m:{}}]};
-  s.plans.forEach(p=>p.acts=fit(p,s));return s;
+  const s={budget:3500,trav:2,room:'duplo',nights:5,date:'2027-05-10',from:'lisboa',comf:1,gbp:1.17,sel:null,cities:{},ideas:[],
+   plans:[]};return s;
 }
 const rate=(x,s=S)=>x.cur==='EUR'?1:x.cur==='GBP'?s.gbp:(x.r||1);
 function season(s=S){const m=parse(s.date).getMonth();return [5,6,7,11].includes(m)?1.25:[0,1,2,10].includes(m)?.88:1}
@@ -482,7 +483,7 @@ function fit(p,s=S){
     for(const a of C[c].a){const v=a[2]*s.trav*rate(C[c],s);if(a[3]<=cap[c]&&v<=left){out.push(a[0]);left-=v;cap[c]-=a[3]}}});
   return out;
 }
-const sel=()=>S.plans.find(p=>p.id===S.sel)||S.plans[0];
+const sel=()=>S.plans.find(p=>p.id===S.sel)||S.plans[0]||null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function push(){hist.push(JSON.stringify(S));if(hist.length>40)hist.shift();$('undo').disabled=false}
 function change(fn,keep){push();fn();save();render(keep)}
@@ -545,7 +546,7 @@ function renderFound(){
   $('found').innerHTML=`<div class="fcard"><div><h3><span class="dot" style="background:${x.col};display:inline-block;margin-right:8px"></span>${esc(x.n)}</h3>
   <div class="kv"><div>Hotel ${COMF[cf]}<b>${R(x.h[cf]*r)}</b>por noite</div><div>Comida<b>${R(x.f[cf]*r)}</b>por pessoa/dia</div>${lo?lo.o.map(o=>`<div>${MODES[o.m]} de ${esc(fr.n)}<b>${R(o.p)}</b>${hm(o.h)} por pessoa</div>`).join(''):''}${x.cur!=='EUR'?`<div>Moeda<b>${esc(x.cur)}</b>1 = ${(r).toFixed(r<.1?4:2).replace('.',',')} €</div>`:''}</div>
   ${x.est?'<p class="meta">Hotel e comida estimados pelo custo de vida do país. Para valores pesquisados, usem Perguntar à IA do Google.</p>':''}
-  <div class="pfoot"><button type="button" class="btn solid" data-new="${esc(k)}">Novo roteiro com ${esc(x.n)}</button><button type="button" class="btn" data-addsel="${esc(k)}">Pôr no roteiro aberto</button></div>
+  <div class="pfoot"><button type="button" class="btn solid" data-new="${esc(k)}">Ver roteiro de ${esc(x.n)}</button><button type="button" class="btn" data-addsel="${esc(k)}">Pôr no roteiro aberto</button></div>
   ${x.src&&x.src.length?`<div class="src">Fontes: ${x.src.map(u=>{let h=u;try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){}return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>`}).join('')}</div>`:''}</div>
   <div><b>Passeios principais</b>${x.a.slice(0,6).map(a=>`<div class="act" style="padding:6px 0"><span style="flex:1">${esc(a[1])}<small>${esc(a[4])}</small></span><span class="pr">${a[2]?R(a[2]*r)+' p/p':'Grátis'}</span></div>`).join('')}</div></div>`;
 }
@@ -597,18 +598,20 @@ async function autoSearch(q){
 }
 async function useGeo(g,q){
   const co=(g.country_code||'').toLowerCase(),known=findCity(g.name);
-  if(known&&C[known].co===co){found=known;renderPicks(g);renderFound();status(`${C[known].n} já está pronta.`);return}
+  if(known&&C[known].co===co){found=known;newPlan(known);renderPicks(g);status(`${C[known].n} pronta: veja o roteiro e as outras opções que cabem no orçamento.`);return}
   status(`Buscando passeios de ${g.name} no Wikivoyage…`,0,1);
   let en=null;try{en=await getJ(`https://geocoding-api.open-meteo.com/v1/get?id=${encodeURIComponent(g.id)}&language=en`)}catch(e){}
   const gd=await guide([[en&&en.name,'en'],[g.name,'pt']],co);
   const[k,x]=makeCity(g.name,co,g.latitude,g.longitude,g.population||0,gd);
-  push();addCity(k,x,true);found=k;save();render();renderPicks(g);
+  addCity(k,x,true);found=k;save();newPlan(k);renderPicks(g);
   status(`${x.n}${g.country?' ('+g.country+')':''} pronta${gd.acts.length?` com ${Math.min(12,gd.acts.length)} passeios do Wikivoyage`:', mas sem passeios no Wikivoyage'}. Custos estimados pelo custo de vida do país.`);
 }
 function renderPicks(g){
   const o=picks.filter(x=>x!==g&&x.id!==(g&&g.id));
   $('picks').innerHTML=o.length?'<span class="meta">Não era essa?</span>'+o.map(x=>`<button type="button" class="chip alt" data-geo="${picks.indexOf(x)}">${esc(x.name)}, ${esc(x.admin1||'')} ${esc(x.country||'')}</button>`).join(''):'';
 }
+function newPlan(k){const ex=S.plans.find(p=>p.c.length===1&&p.c[0][0]===k);
+  change(()=>{if(ex){S.sel=ex.id;return}const id=uid(),p={id,name:C[k].n,c:[[k,S.nights||5]],acts:[],m:{}};p.acts=fit(p);S.plans.push(p);S.sel=id});autoIdeas(true)}
 /* o que cabe: compara cidades candidatas */
 function candCity(c){const k=findCity(c[0]);if(k)return[k,C[k]];return makeCity(c[0],c[2],c[3],c[4],c[5],{acts:[],eat:[],src:[]})}
 function autoIdeas(quiet){
@@ -618,22 +621,22 @@ function autoIdeas(quiet){
   const rows=list.map(([k,x])=>{const{d,o}=legOpts(fr,x),m=autoMode(fr,x,d),lg=o.find(y=>y.m===m)||o[0];
     const day=hotelNight(x,k0,S)*ss*rate(x)+(x.f[k0]+x.t)*S.trav*rate(x),go=lg.p*2*S.trav,tot=go+day*n;
     return{k,x,tot,max:Math.max(0,Math.floor((S.budget-go)/day)),lg}}).sort((a,b)=>a.tot-b.tot);
-  autoRows=rows;renderAuto();if(!quiet)status(`${rows.filter(r=>r.tot<=S.budget).length} de ${rows.length} cidades cabem em ${n} noites com ${R(S.budget)} (sem passeios).`);
+  autoRows=rows;renderAuto();if(!quiet)status(`${rows.filter(r=>r.tot<=S.budget).length} de ${rows.length} cidades cabem em ${n} noites com ${R(S.budget)}, sem contar passeios.`);
 }
 let autoRows=[];
 function renderAuto(){
   const n=S.nights||5;
-  $('auto').innerHTML=autoRows.slice(0,9).map((r,i)=>`<div class="idea"><h3>${esc(r.x.n)}</h3><span class="big2">${R(r.tot)}</span><span class="meta">${n} noites · ${r.tot<=S.budget?`<span class="ok">sobram ${R(S.budget-r.tot)}</span>`:`<span class="bad">passa ${R(r.tot-S.budget)}</span>`}</span>
+  const mine=new Set(S.plans.flatMap(p=>p.c.map(c=>c[0]))),show=autoRows.map((r,i)=>[r,i]).filter(([r])=>r.tot<=S.budget&&!mine.has(r.k)).slice(0,6);
+  $('auto').innerHTML=autoRows.length?`<h3 style="grid-column:1/-1;margin-top:10px">${show.length?`Outras opções que cabem em ${R(S.budget)} e ${n} noites`:`Nenhuma outra cidade cabe em ${R(S.budget)} e ${n} noites`}</h3>`+show.map(([r,i])=>`<div class="idea"><h3>${esc(r.x.n)}</h3><span class="big2">${R(r.tot)}</span><span class="meta">${n} noites · ${r.tot<=S.budget?`<span class="ok">sobram ${R(S.budget-r.tot)}</span>`:`<span class="bad">passa ${R(r.tot-S.budget)}</span>`}</span>
   <p>Com o orçamento todo dá para ficar até <b>${r.max} noites</b>. Ida e volta de ${MODES[r.lg.m].toLowerCase()}, cerca de ${hm(r.lg.h)} cada trecho.</p>
-  <button type="button" class="btn solid" data-cand="${i}"${busy?' disabled':''}>Montar roteiro</button></div>`).join('');
+  <button type="button" class="btn solid" data-cand="${i}"${busy?' disabled':''}>Montar roteiro</button></div>`).join(''):'';
 }
 async function buildCand(i){
   const r=autoRows[i];if(!r||busy)return;let k=r.k;
   if(!C[k]){const c=CAND.find(c=>slug(c[0])===k);busy=true;lock();status(`Buscando passeios de ${r.x.n}…`,0,1);
     let gd={acts:[],eat:[],src:[]};try{gd=await guide([[c[1],'en'],[c[0],'pt']],c[2])}catch(e){}finally{busy=false;lock()}
     const[kk,x]=makeCity(c[0],c[2],c[3],c[4],c[5],gd);addCity(kk,x,true);k=kk}
-  change(()=>{const id=uid(),p={id,name:C[k].n,c:[[k,S.nights||5]],acts:[],m:{}};p.acts=fit(p);S.plans.push(p);S.sel=id});
-  status(`Roteiro ${C[k].n} montado na comparação.`);$('comparar').scrollIntoView();
+  newPlan(k);status(`Roteiro ${C[k].n} montado na comparação.`);$('comparar').scrollIntoView();
 }
 /* ---------- ideias ---------- */
 function ideasPrompt(pref){const fr=place(S.from);return `Sugira 5 viagens (uma cidade ou combinação de 2 a 3 cidades próximas) para ${S.trav} pessoa(s) saindo de ${fr?fr.n:'Lisboa'}, com ida em ${S.date}, estilo ${COMF[S.comf]}, e orçamento total de ${Math.round(S.budget)} euros incluindo deslocamentos, hospedagem, comida, transporte local e passeios. Os deslocamentos podem ser de avião low-cost, trem, FlixBus ou Rede Expressos; diga qual compensa. ${pref?`Preferências: ${pref.slice(0,200)}.`:''}
@@ -689,7 +692,7 @@ function storeItem(item){
   else loc(`Salvo: ${item.name}`);
 }
 function saveCurrent(name,note){
-  const p=sel();if(!p.c.length)return;const c=cost(p);
+  const p=sel();if(!p||!p.c.length)return;const c=cost(p);
   const cities={};p.c.forEach(([k])=>{if(!BUILT.has(k))cities[k]=C[k]});if(!BUILT.has(S.from)&&C[S.from])cities[S.from]=C[S.from];
   storeItem({v:2,id:uid(),at:Date.now(),name:(name||p.name).slice(0,80),note:(note||'').slice(0,400),
     set:{budget:S.budget,trav:S.trav,room:S.room,date:S.date,from:S.from,comf:S.comf,gbp:S.gbp},
@@ -745,13 +748,14 @@ function renderPlans(){
       <div><div class="meta">${c.n} noites · ${S.trav} ${S.trav>1?'pessoas':'pessoa'}</div><div class="total">${R(c.total)}</div></div>
       <div class="track" aria-hidden="true"><div class="fill${diff<0?' over':''}" style="width:${c.total/mx*100}%"></div><div class="mark" style="left:${S.budget/mx*100}%"></div></div>
       <div class="meta">${diff>=0?`<span class="ok">Sobram ${R(diff)}</span>`:`<span class="bad">Passa ${R(-diff)}</span>`} do orçamento<br>Com ${R(S.budget)} dá para ficar até <b>${mn} noites</b> nesse roteiro</div>
-      <div class="pfoot"><button type="button" class="btn ${on?'solid':''}" data-a="see" data-p="${p.id}">${on?'Roteiro aberto':'Ver roteiro'}</button>${S.plans.length>1?`<button type="button" class="btn" data-a="del" data-p="${p.id}" aria-label="Apagar ${esc(p.name)}">Apagar</button>`:''}</div>
+      <div class="pfoot"><button type="button" class="btn ${on?'solid':''}" data-a="see" data-p="${p.id}">${on?'Roteiro aberto':'Ver roteiro'}</button>${true?`<button type="button" class="btn" data-a="del" data-p="${p.id}" aria-label="Apagar ${esc(p.name)}">Apagar</button>`:''}</div>
     </article>`}).join('');
   const ranked=S.plans.map((p,i)=>({p,c:cs[i]})).filter(x=>x.c.n).sort((a,b)=>a.c.total-b.c.total);
   if(ranked.length){const b=ranked[0],fits=ranked.filter(x=>x.c.total<=S.budget);
     $('verdict').textContent=fits.length===ranked.length?(ranked.length>1?`Todos cabem; ${b.p.name} deixa mais sobra`:`${b.p.name} cabe no orçamento`):fits.length?`${fits.map(x=>x.p.name).join(' e ')} ${fits.length>1?'cabem':'cabe'} no orçamento`:`Nenhum roteiro cabe ainda; ${b.p.name} é o mais perto`;
     $('vsub').textContent=ranked.map(x=>`${x.p.name}: ${R(x.c.total)}`).join(' · ')+`. Orçamento de ${R(S.budget)} para ${S.trav} ${S.trav>1?'pessoas':'pessoa'} saindo de ${place(S.from).n}, já com deslocamentos e passeios marcados.`}
-  else{$('verdict').textContent='Comparando roteiros';$('vsub').textContent='Adicionem cidades aos roteiros.'}
+  else{$('verdict').textContent='Comparar destinos';$('vsub').textContent='Cada cidade que vocês buscarem vira um roteiro aqui, lado a lado.'}
+  if(!S.plans.length)$('plans').innerHTML='<div class="pempty">Nenhum roteiro ainda. Busquem uma cidade ou cliquem em Montar roteiro numa das opções que cabem no orçamento.</div>';
 }
 function renderRot(){
   const p=sel(),c=cost(p),left=S.budget-c.total;
@@ -800,12 +804,14 @@ function renderRes(){
 function syncForm(){$('room').value=S.room;$('inights').value=S.nights||5;$('budget').value=S.budget;$('trav').value=S.trav;$('date').value=S.date;renderFrom();$('gbp').value=S.gbp;$('comf'+S.comf).checked=true}
 function render(keep){
   const a=document.activeElement,id=a&&a.id;
-  renderFrom();renderPlans();renderRot();renderRes();renderChips();renderFound();renderIdeas();if(autoRows.length)autoIdeas(true);
+  const none=!S.plans.length;['roteiro','reservar'].forEach(i=>$(i).classList.toggle('none',none));$('svbtn').disabled=none;
+  renderFrom();renderPlans();if(none){$('rtitle').textContent='Roteiro';$('rsub').textContent='Pesquisem uma cidade lá em cima: o roteiro dia a dia, os custos e os passeios aparecem aqui.';$('rcards').innerHTML='';$('ressub').textContent='Os links de hospedagem, transporte e passeios aparecem quando houver um roteiro.'}else{renderRot();renderRes()}renderChips();renderFound();renderIdeas();if(autoRows.length)autoIdeas(true);
   if(keep&&id&&$(id)&&$(id)!==a)$(id).focus();
   window.claude?.hot?.snapshot?.(()=>({S}));
 }
 function start(d){
   let s=d&&d.S;if(!s){try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+  if(!s){try{s=JSON.parse(localStorage.getItem(OLDKEY));if(s&&s.plans)s.plans=s.plans.filter(p=>!['a','b','c'].includes(p.id))}catch(e){s=null}}
   S=s&&s.plans&&s.gbp?s:defaults();S.room=S.room||'duplo';S.nights=S.nights||5;S.cities=S.cities||{};S.ideas=S.ideas||[];
   Object.entries(S.cities).forEach(([k,x])=>{if(!BUILT.has(k)&&x&&x.v===2)C[k]=x});
   if(!place(S.from))S.from='lisboa';
@@ -824,16 +830,16 @@ function start(d){
     change(()=>{if(a==='inc')p.c[j][1]=Math.min(30,p.c[j][1]+1);
       if(a==='dec')p.c[j][1]=Math.max(1,p.c[j][1]-1);
       if(a==='rm'){const k=p.c[j][0];p.c.splice(j,1);p.acts=p.acts.filter(id=>{const f=actById(id);return f&&f[0]!==k})}
-      if(a==='del'){S.plans=S.plans.filter(x=>x!==p);if(S.sel===p.id)S.sel=S.plans[0].id}},true)});
+      if(a==='del'){S.plans=S.plans.filter(x=>x!==p);if(S.sel===p.id)S.sel=S.plans[0]?S.plans[0].id:null}},true)});
   $('plans').addEventListener('change',e=>{const t=e.target;
     if(t.dataset.add&&t.value){const p=S.plans.find(x=>x.id===t.dataset.add);change(()=>p.c.push([t.value,3]))}
     if(t.classList.contains('pname')){const p=S.plans.find(x=>x.id===t.dataset.p);const v=t.value.trim().slice(0,60)||'Roteiro';change(()=>p.name=v,true)}});
   $('plans').addEventListener('keydown',e=>{if(e.target.classList.contains('pname')&&e.key==='Enter')e.target.blur()});
-  $('addplan').addEventListener('click',()=>change(()=>{const id=uid();S.plans.push({id,name:'Novo roteiro',c:[['milao',2],['roma',4]],acts:[],m:{}});S.sel=id}));
-  $('legs').addEventListener('click',e=>{const b=e.target.closest('[data-leg]');if(!b)return;const p=sel();change(()=>{p.m=p.m||{};p.m[b.dataset.leg]=b.dataset.mode},true)});
+  $('addplan').addEventListener('click',()=>change(()=>{const id=uid();S.plans.push({id,name:'Novo roteiro',c:[],acts:[],m:{}});S.sel=id}));
+  $('legs').addEventListener('click',e=>{const b=e.target.closest('[data-leg]');const p=sel();if(!b||!p)return;change(()=>{p.m=p.m||{};p.m[b.dataset.leg]=b.dataset.mode},true)});
   $('acts').addEventListener('change',e=>{const id=e.target.dataset.act;if(!id)return;const p=sel();change(()=>{p.acts=e.target.checked?[...p.acts,id]:p.acts.filter(x=>x!==id)},true)});
-  $('fit').addEventListener('click',()=>{const p=sel();change(()=>{p.acts=[];p.acts=fit(p)})});
-  $('clear').addEventListener('click',()=>{const p=sel();change(()=>p.acts=[])});
+  $('fit').addEventListener('click',()=>{const p=sel();if(!p)return;change(()=>{p.acts=[];p.acts=fit(p)})});
+  $('clear').addEventListener('click',()=>{const p=sel();if(!p)return;change(()=>p.acts=[])});
   $('sform').addEventListener('submit',e=>{e.preventDefault();autoSearch($('sq').value)});
   $('sgoogle').addEventListener('click',()=>gOpen('city',$('sq').value));
   $('iform').addEventListener('submit',e=>{e.preventDefault();autoIdeas()});
@@ -845,8 +851,8 @@ function start(d){
   $('gcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(gm?gm.p:'');$('gcopy').textContent='Copiado'}catch(e){$('gpanel').querySelector('details').open=true;$('gcopy').textContent='Copiem em Ver o pedido'}setTimeout(()=>$('gcopy').textContent='Copiar pedido',2500)});
   $('descobrir').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
     if(t.dataset.show){found=t.dataset.show;renderFound()}
-    if(t.dataset.new){const k=t.dataset.new;change(()=>{const id=uid(),p={id,name:C[k].n,c:[[k,5]],acts:[],m:{}};p.acts=fit(p);S.plans.push(p);S.sel=id});$('comparar').scrollIntoView()}
-    if(t.dataset.addsel){const k=t.dataset.addsel,p=sel();if(!p.c.some(c=>c[0]===k))change(()=>p.c.push([k,3]));$('comparar').scrollIntoView()}
+    if(t.dataset.new){newPlan(t.dataset.new);$('roteiro').scrollIntoView()}
+    if(t.dataset.addsel){const k=t.dataset.addsel,p=sel();if(!p){newPlan(k);return}if(!p.c.some(c=>c[0]===k))change(()=>p.c.push([k,3]));$('comparar').scrollIntoView()}
     if(t.dataset.geo){const g=picks[+t.dataset.geo];if(g&&!busy){busy=true;lock();useGeo(g,$('sq').value).catch(blocked).finally(()=>{busy=false;lock()})}}
     if(t.dataset.cand)buildCand(+t.dataset.cand);
     if(t.dataset.idea)buildIdea(+t.dataset.idea)});
